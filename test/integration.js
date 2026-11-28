@@ -190,9 +190,11 @@ tests.integration(path.join(__dirname, '..'), {
                 const harness = getHarness();
                 const flowTemp = await waitForValue(harness, `${HC0}.values.flowTemp`, 35.5);
                 expect(flowTemp).to.include({ val: 35.5, ack: true });
-                expect((await getState(harness, `${HC0}.param.normalSetTemp`))?.val).to.equal(21);
-                expect((await getState(harness, `${TANK}.param.reheatPush`))?.val).to.equal(false);
-                expect((await getState(harness, `${TANK}.values.name`))?.val).to.equal('Speicher');
+                // The poll writes the states one after another; wait for each value instead of
+                // reading it right after the first one (failed on slow CI runners).
+                expect((await waitForValue(harness, `${HC0}.param.normalSetTemp`, 21))?.val).to.equal(21);
+                expect((await waitForValue(harness, `${TANK}.param.reheatPush`, false))?.val).to.equal(false);
+                expect((await waitForValue(harness, `${TANK}.values.name`, 'Speicher'))?.val).to.equal('Speicher');
             }).timeout(TEST_TIMEOUT_MS);
 
             it('writes a changed value to the controller and acknowledges it', async () => {
