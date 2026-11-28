@@ -24,7 +24,7 @@ You can also change certain states if allowed by definition of your Web HMI.**
 
 - KEBA KeEnergy Web HMI (e.g. M-TEC heat pumps) reachable via HTTP on the local network
 - Node.js >= 22
-- js-controller >= 5.0.0, admin >= 6.0.0
+- js-controller >= 6.0.11, admin >= 7.6.20
 
 ## Configuration
 
@@ -99,6 +99,8 @@ device and confirmed with `ack: true`.
 
 ### **WORK IN PROGRESS**
 * [TASK] Harmonize project structure, tooling and tests
+* [TASK] Require js-controller >= 6.0.11 and admin >= 7.6.20
+* [TASK] Test on Node.js 22.x, 24.x and 26.x, publish to npm via trusted publishing and update the Dependabot configuration
 
 ### 0.2.1 (2024-09-18)
 * (jb-io) bugfix missing dependencies
