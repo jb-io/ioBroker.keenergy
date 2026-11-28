@@ -5,6 +5,7 @@
 [![Downloads](https://img.shields.io/npm/dm/iobroker.keenergy.svg)](https://www.npmjs.com/package/iobroker.keenergy)
 ![Number of Installations](https://iobroker.live/badges/keenergy-installed.svg)
 ![Current version in stable repository](https://iobroker.live/badges/keenergy-stable.svg)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 [![NPM](https://nodei.co/npm/iobroker.keenergy.png?downloads=true)](https://nodei.co/npm/iobroker.keenergy/)
 
@@ -97,4 +98,4 @@ If you want to contribute have a look at the [Developer Guide](./doc/CONTRIBUTE.
 
 ## License
 
-[Licensed under GPLv3](LICENSE) Copyright (c) 2024 jb-io
+[Licensed under GPLv3](LICENSE) Copyright (c) 2022-2026 jb-io
