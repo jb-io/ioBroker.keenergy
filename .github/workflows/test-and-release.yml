@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: ioBroker/testing-action-check@v1
+      - uses: ioBroker/testing-action-check@v2
         with:
           node-version: '22.x'
           # Uncomment the following line if your adapter cannot be installed using 'npm ci'
@@ -36,12 +36,13 @@ jobs:
 
   # Runs adapter tests on all supported node versions and OSes
   adapter-tests:
+    needs: [check-and-lint]
     if: contains(github.event.head_commit.message, '[skip ci]') == false
 
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        node-version: [22.x, 24.x]
+        node-version: [22.x, 24.x, 26.x]
         os: [ubuntu-latest, windows-latest, macos-latest]
 
     steps:
@@ -54,7 +55,8 @@ jobs:
           build: true
 
   # Deploys the final package to npm and creates a GitHub release.
-  # Requires the GitHub secret NPM_TOKEN (npm access token with publish rights).
+  # Uses npm trusted publishing (OIDC): configure this repository and the workflow file
+  # "test-and-release.yml" as trusted publisher of the package on npmjs.com. No NPM_TOKEN needed.
   deploy:
     needs: [check-and-lint, adapter-tests]
 
@@ -66,16 +68,16 @@ jobs:
 
     runs-on: ubuntu-latest
 
-    # Write permissions are required to create Github releases
+    # contents: write creates the GitHub release, id-token: write is needed for trusted publishing
     permissions:
       contents: write
+      id-token: write
 
     steps:
       - uses: ioBroker/testing-action-deploy@v1
         with:
-          node-version: '22.x'
+          node-version: '24.x'
           # Uncomment the following line if your adapter cannot be installed using 'npm ci'
           # install-command: 'npm install'
           build: true
-          npm-token: ${{ secrets.NPM_TOKEN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}

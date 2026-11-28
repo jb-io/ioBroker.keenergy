@@ -72,8 +72,9 @@ Details: `.dev/ARCHITECTURE.md`.
 - New entries only below `### **WORK IN PROGRESS**` in `README.md`, tags `[FIX]`, `[ENH]`,
   `[TASK]`, one bullet per change. Do not rewrite existing entries (they must match
   `io-package.json` → `common.news`).
-- Pushing a `v*` tag runs the `deploy` job: publish to npm and create a GitHub release (needs the
-  `NPM_TOKEN` secret).
+- Pushing a `v*` tag runs the `deploy` job: publish to npm via trusted publishing (OIDC, no
+  `NPM_TOKEN`) and create a GitHub release. The package must list this repository and
+  `test-and-release.yml` as trusted publisher on npmjs.com.
 - `npm run release` (release-script with plugins `iobroker`, `license`, `manual-review`) sets
   the version, `news` and builds before committing. Check the machine translations in
   `common.news` during the manual review step.

@@ -3,20 +3,28 @@ updates:
   - package-ecosystem: npm
     directory: "/"
     schedule:
-      interval: monthly
-      time: "04:00"
+      # Monthly at a per-repository minute to spread the load
+      interval: cron
+      cronjob: "39 4 1 * *"
       timezone: Europe/Berlin
-    open-pull-requests-limit: 5
+    # Wait 7 days after a release before proposing it (supply chain risk)
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 15
     assignees:
       - jb-io
     versioning-strategy: increase
+    ignore:
+      # @types/node follows the minimum supported Node.js version (engines)
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
-      interval: monthly
-      time: "04:00"
+      interval: cron
+      cronjob: "39 4 1 * *"
       timezone: Europe/Berlin
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 15
     assignees:
       - jb-io

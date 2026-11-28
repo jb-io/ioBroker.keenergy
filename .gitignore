@@ -17,6 +17,9 @@ nbproject
 
 node_modules/
 
+# Written by the ioBroker dev tooling
+.commitinfo
+
 # npm package files
 iobroker.*.tgz
 
