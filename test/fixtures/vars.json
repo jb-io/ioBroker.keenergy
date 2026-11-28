@@ -1,0 +1,37 @@
+{
+    "APPL.CtrlAppl.sParam.hmiRetainData.systemLanguage": { "value": "de" },
+    "APPL.CtrlAppl.sParam.hmiRetainData.systemUnit": { "value": "ISO" },
+    "APPL.CtrlAppl.sParam.options.systemNumberOfHeatingCircuits": { "value": "2" },
+    "APPL.CtrlAppl.sParam.options.hasHotWaterTank": { "value": "true" },
+    "APPL.CtrlAppl.sParam.options.hasSolar": { "value": "false" },
+    "APPL.CtrlAppl.sParam.heatCircuit[0].values.flowTemp": {
+        "value": "35.5",
+        "attributes": { "unitId": "1", "longText": "Vorlauftemperatur", "upperLimit": "90", "lowerLimit": "10" }
+    },
+    "APPL.CtrlAppl.sParam.heatCircuit[1].values.flowTemp": {
+        "value": "30.0",
+        "attributes": { "unitId": "1", "longText": "Vorlauftemperatur", "upperLimit": "90", "lowerLimit": "10" }
+    },
+    "APPL.CtrlAppl.sParam.heatCircuit[0].param.normalSetTemp": {
+        "value": "21",
+        "attributes": { "unitId": "1", "longText": "Raumsolltemperatur", "upperLimit": "30", "lowerLimit": "10" }
+    },
+    "APPL.CtrlAppl.sParam.heatCircuit[1].param.normalSetTemp": {
+        "value": "20",
+        "attributes": { "unitId": "1", "longText": "Raumsolltemperatur", "upperLimit": "30", "lowerLimit": "10" }
+    },
+    "APPL.CtrlAppl.sParam.heatCircuit[0].param.operatingMode": { "value": "1", "attributes": { "formatId": "5", "longText": "Betriebsart" } },
+    "APPL.CtrlAppl.sParam.heatCircuit[1].param.operatingMode": { "value": "3", "attributes": { "formatId": "5", "longText": "Betriebsart" } },
+    "APPL.CtrlAppl.sParam.heatCircuit[0].param.useLinTab": { "value": "true" },
+    "APPL.CtrlAppl.sParam.heatCircuit[0].param.linTab.fileName": { "value": "HK1 Kurve" },
+    "APPL.CtrlAppl.sParam.linTabPool[0].name": { "value": "Speicher Kurve" },
+    "APPL.CtrlAppl.sParam.linTabPool[3].name": { "value": "HK1 Kurve" },
+    "APPL.CtrlAppl.sParam.linTabPool[3].noOfPoints": { "value": "2" },
+    "APPL.CtrlAppl.sParam.linTabPool[3].points[0].x": { "value": "-10" },
+    "APPL.CtrlAppl.sParam.linTabPool[3].points[0].y": { "value": "45" },
+    "APPL.CtrlAppl.sParam.linTabPool[3].points[1].x": { "value": "20" },
+    "APPL.CtrlAppl.sParam.linTabPool[3].points[1].y": { "value": "25" },
+    "APPL.CtrlAppl.sParam.hotWaterTank[0].param.reheatPush": { "value": "false", "attributes": { "longText": "Einmalige Warmwasserbereitung" } },
+    "APPL.CtrlAppl.sParam.hotWaterTank[0].values.name": { "value": "Speicher" },
+    "APPL.CtrlAppl.sParam.hotWaterTank[0].options.hasHeatPump": { "value": "true" }
+}

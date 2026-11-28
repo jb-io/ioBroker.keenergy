@@ -1,0 +1,6 @@
+{
+    "formats": [
+        { "formatId": "5", "formatTexts": "Aus|Automatik|Tag|Nacht", "postComma": "0" },
+        { "formatId": "6", "formatTexts": "", "postComma": "0" }
+    ]
+}

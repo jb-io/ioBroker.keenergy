@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Reduced detail mask of a KEBA KeEnergy controller, covering every node type the parser knows. -->
+<maskTree>
+    <!-- One mask per heating circuit, repeated via the placeholder [?] -->
+    <genericMask visibleVar="APPL.CtrlAppl.sParam.options.systemNumberOfHeatingCircuits" visibleValue="&gt;0" placeHolderVar="APPL.CtrlAppl.sParam.options.systemNumberOfHeatingCircuits" displayLevel="1">
+        <var type="numeric" readOnly="true">APPL.CtrlAppl.sParam.heatCircuit[?].values.flowTemp</var>
+        <var type="numeric" readOnly="false" inputLevel="1">APPL.CtrlAppl.sParam.heatCircuit[?].param.normalSetTemp</var>
+        <!-- writable for service technicians only (inputLevel above maxInputLevel) -->
+        <var type="enum" readOnly="false" inputLevel="3">APPL.CtrlAppl.sParam.heatCircuit[?].param.operatingMode</var>
+        <!-- hidden for the configured display level -->
+        <var type="numeric" readOnly="true" displayLevel="3">APPL.CtrlAppl.sParam.heatCircuit[?].values.serviceValue</var>
+    </genericMask>
+    <genericMask visibleVar="APPL.CtrlAppl.sParam.options.hasHotWaterTank" displayLevel="1">
+        <var type="bool" readOnly="false" inputLevel="1">APPL.CtrlAppl.sParam.hotWaterTank[0].param.reheatPush</var>
+        <var type="text" readOnly="true">APPL.CtrlAppl.sParam.hotWaterTank[0].values.name</var>
+        <weektimerMask varPath="APPL.CtrlAppl.sParam.hotWaterTank[0].param.weekTimer"/>
+        <!-- invisible, the tank is heated by the heat pump -->
+        <genericMask visibleVar="APPL.CtrlAppl.sParam.hotWaterTank[0].options.hasHeatPump" visibleValue="false">
+            <var type="numeric" readOnly="true">APPL.CtrlAppl.sParam.hotWaterTank[0].values.electricHeaterPower</var>
+        </genericMask>
+    </genericMask>
+    <!-- invisible, no solar circuit installed -->
+    <genericMask visibleVar="APPL.CtrlAppl.sParam.options.hasSolar" displayLevel="1">
+        <var type="numeric" readOnly="true">APPL.CtrlAppl.sParam.solarCircuit[0].values.collectorTemp</var>
+    </genericMask>
+    <genericMask visibleVar="APPL.CtrlAppl.sParam.options.systemNumberOfHeatingCircuits" visibleValue="(val=1)|(val=2)" displayLevel="1">
+        <userMask maskId="usermasks.heatCircuitLinTab" visibleVar="APPL.CtrlAppl.sParam.heatCircuit[0].param.useLinTab"/>
+    </genericMask>
+</maskTree>

@@ -8,9 +8,9 @@
         // the compilation is configured in tsconfig.build.json
         "noEmit": true,
 
-        // keep the mocha globals (describe/it) visible for the test files, even if the
-        // base config restricts "types"
-        "types": ["node", "mocha"],
+        // keep the mocha globals (describe/it) and the chai plugin assertions registered in
+        // test/mocha.setup.js visible for the test files, even if the base config restricts "types"
+        "types": ["node", "mocha", "chai-as-promised", "sinon-chai"],
 
         // check JS files, but do not compile them => tsconfig.build.json
         "allowJs": true,

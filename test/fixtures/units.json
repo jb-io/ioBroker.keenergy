@@ -1,0 +1,7 @@
+{
+    "units": [
+        { "unitId": "1", "textIso": "°C", "textImperial": "°F", "divisor": "1", "multiplier": "1" },
+        { "unitId": "2", "textIso": "kW", "textImperial": "BTU/h", "divisor": "1", "multiplier": "1" },
+        { "unitId": "3", "textIso": "", "textImperial": "", "divisor": "1", "multiplier": "1" }
+    ]
+}
