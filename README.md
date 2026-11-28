@@ -20,13 +20,19 @@ Adapter for KEBA KeEnergy Web HMI - Remote Control
 **This adapter connects to your KeEnergy Web HMI in your local network (no cloud access!) and provides the states in your ioBroker.
 You can also change certain states if allowed by definition of your Web HMI.**
 
+## Requirements
+
+- KEBA KeEnergy Web HMI (e.g. M-TEC heat pumps) reachable via HTTP on the local network
+- Node.js >= 22
+- js-controller >= 5.0.0, admin >= 6.0.0
+
 ## Configuration
 
 ![Configuration](./doc/settings.png)
 
 ### Host
 
-This can either be a IP-address or a hostname to the webinterface of your Web HMI
+This can either be an IP address or a hostname to the webinterface of your Web HMI
 
 ### Connection timeout
 
@@ -36,6 +42,8 @@ Each connection has a timeout that must not be exceeded.
 Large timeouts may block your system. Too small timeouts may break your connections before Web HMI could respond.
 
 You can adapt this timeout depending on your network speed.
+
+**Note:** the setting is currently not applied, requests use a fixed timeout of 3000 ms.
 
 ### Update interval
 
@@ -70,16 +78,28 @@ The following user levels are known:
 By setting this option, all data points are removed on restarting your adapter.
 This may be helpful if the system unit or language has changed or for debugging purpose.
 
-## Contribution and Development
+## States
 
-If you want to contribute have a look at the [Developer Guide](./.dev/CONTRIBUTE.md)
+| State | Type | Description |
+|---|---|---|
+| `info.connection` | boolean | Web HMI reachable |
+| `APPL.*` | number / boolean / string | Variables of the Web HMI, e.g. `APPL.CtrlAppl.sParam.options.hasSolar`. Array indices become path segments (`…[0].…` → `….0.…`). |
+
+Which variables are created is taken from the Web HMI's own mask tree (`DetailMask.xml`),
+filtered by the configured display level. Names, units and value lists come from the Web HMI
+in the configured language and system unit. States are writable if the variable is writable on
+the Web HMI and the configured input level allows it; written values are read back from the
+device and confirmed with `ack: true`.
 
 ## Changelog
-
 <!--
-  Placeholder for the next version (at the beginning of the line):
-  ### **WORK IN PROGRESS**
+    Placeholder for the next version (at the beginning of the line):
+    ### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+* [TASK] Harmonize project structure, tooling and tests
+
 ### 0.2.1 (2024-09-18)
 * (jb-io) bugfix missing dependencies
 
