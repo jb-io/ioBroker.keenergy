@@ -48,7 +48,7 @@
     "axios": "^1.7.7",
     "chai": "^4.4.1",
     "chai-as-promised": "^7.1.2",
-    "eslint": "^9.39.5",
+    "eslint": "^10.15.0",
     "lodash": "^4.17.21",
     "mocha": "^11.8.0",
     "prettier": "^3.9.6",
