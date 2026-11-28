@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "keenergy",
-    "version": "0.2.1",
+    "version": "0.3.0",
     "news": {
+      "0.3.0": {
+        "en": "[TASK] Harmonize project structure, tooling and tests\n[TASK] Require js-controller >= 6.0.11 and admin >= 7.6.20\n[TASK] Test on Node.js 22.x, 24.x and 26.x, publish to npm via trusted publishing and update the Dependabot configuration",
+        "de": "[TASK] Projektstruktur, Tools und Tests harmonisieren\n[TASK] JS-Controller >= 6.0.11 und Admin >= 7.6.20\n[TASK] Testen Sie auf Node.js 22.x, 24.x und 26.x, veröffentlichen Sie auf NPM und aktualisieren Sie Dependabot",
+        "ru": "[TASK] Согласование структуры проекта, инструментов и тестов\n[TASK] Требуется js-контроллер >= 6.0.11 и администратор >= 7.6.20\n[TASK] Протестируйте Node.js 22.x, 24.x и 26.x, опубликуйте в npm с помощью доверенной публикации и обновите конфигурацию Dependabot",
+        "pt": "[TASK] Harmonize projetos, ferramentas e testes\n[TASK] Exigir js-controller >= 6.0.11 e admin >= 7.6.20\n[TASK] Teste no Node.js 22.x, 24.x e 26.x, publique no npm via Trusted Publishing e atualize o Dependabot",
+        "nl": "[TASK] De projectstructuur, tools en tests harmoniseren\n[TASK] Vereist een js-controller >= 6.0.11 en admin >= 7.6.20\n[TASK] Test op Node.js 22.x, 24.x en 26.x, publiceer naar npm via Trusted Publishing en werk de Dependabot-configuratie bij",
+        "fr": "[TASK] Harmoniser le projet, l'outillage et les tests\n[TASK] Exige js-Controller version 6.0.11 et admin version 7.6.20\n[TASK] Testez Node.js 22.x, 24.x et 26.x, publiez sur npm via Trusted Publishing et mettez à jour la configuration Dependabot",
+        "it": "[TASK] Armonizzare struttura, strumenti e test\n[TASK] Richiede js-controller >= 6.0.11 e admin >= 7.6.20\n[TASK] Test su Node.js 22.x, 24.x e 26.x, pubblica su npm tramite Trusted Publishing e aggiorna la configurazione Dependabot",
+        "es": "[TASK] Armonizar la estructura, herramientas y pruebas del proyecto\n[TASK] Necesita js-controller >= 6.0.11 y admin >= 7.6.20\n[TASK] Probar en Node.js 22.x, 24.x y 26.x, publicar en npm mediante Trusted Publishing y actualizar la configuración del Dependabot",
+        "pl": "[TASK] Zharmonizuj strukturę projektu, oprzyrządowanie i testy\n[TASK] Wymagaj js-controller >= 6.0.11 i admin >= 7.6.20\n[TASK] Przetestuj na Node.js 22.x, 24.x i 26.x, opublikuj do npm poprzez zaufane publikowanie i zaktualizuj konfigurację Dependabot",
+        "uk": "[TASK] Гармонізувати структуру проекту, інструменти та тести\n[TASK] Потрібен js-контролер >= 6.0.11 і адміністратор> = 7.6.20\n[TASK] Тест на Node.js 22.x, 24.x та 26.x, публікуйте в npm через довірену публікацію та оновіть конфігурацію Dependabot",
+        "zh-cn": "[TASK] 协调项目结构、工具和测试\n[TASK] 需要 js-controller >= 6.0.11 和管理员 >= 7.6.20\n[TASK] 在 Node.js 22.x、24.x 和 26.x 上测试，通过可信发布到 npm 并更新 Dependabot 配置"
+      },
       "0.2.1": {
         "en": "bugfix missing dependencies",
         "de": "bugfix fehlende abhängigkeiten",
