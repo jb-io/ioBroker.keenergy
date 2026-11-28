@@ -1,11 +1,21 @@
-# No dot-directories except github/vscode
+# No dot-directories except the ones listed below
 .*/
-!.vscode/
 !.github/
+!.dev/
 
+# Local tooling and agent files
+.dev-server/
+.idea/
+.vscode/
+.claude/
+.junie/
+.playwright-mcp/
+.mcp.json
+CLAUDE.md
 *.code-workspace
-node_modules
 nbproject
+
+node_modules/
 
 # npm package files
 iobroker.*.tgz

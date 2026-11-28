@@ -72,7 +72,7 @@ This may be helpful if the system unit or language has changed or for debugging 
 
 ## Contribution and Development
 
-If you want to contribute have a look at the [Developer Guide](./doc/CONTRIBUTE.md)
+If you want to contribute have a look at the [Developer Guide](./.dev/CONTRIBUTE.md)
 
 ## Changelog
 
